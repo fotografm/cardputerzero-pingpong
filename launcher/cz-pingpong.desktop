@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=PingPong
+Comment=LoRa ping pong (Heltec V3 LoRa_rx_tx compatible)
+Exec=/usr/local/bin/cz-pingpong
+Icon=share/images/cz-pingpong.png
+Terminal=false
+Categories=Utility;
+StartupNotify=false
