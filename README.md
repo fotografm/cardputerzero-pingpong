@@ -97,8 +97,10 @@ $A lib install Heltec_ESP32_LoRa_v3
 $A lib install RadioLib@6.6.0
 ```
 
-Copy the library's `examples/LoRa_rx_tx/LoRa_rx_tx.ino` into a sketch folder
-of your own, and change these defines at the top:
+The ready-made sketch is in [`heltec/LoRa_PingPong/`](heltec/LoRa_PingPong/).
+See [`heltec/README.md`](heltec/README.md) for its origin, licence and build
+steps. It is the library's `examples/LoRa_rx_tx/LoRa_rx_tx.ino` with these
+defines changed:
 
 ```
 #define PAUSE               60
@@ -112,6 +114,7 @@ Compile and upload, with only the Heltec plugged in:
 
 ```
 B=esp32:esp32:heltec_wifi_lora_32_V3
+cd heltec/LoRa_PingPong
 $A compile -b $B .
 $A upload  -b $B -p /dev/ttyUSB0 .
 ```
@@ -362,4 +365,20 @@ kept.
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE).
+This project is released under the MIT License, see [LICENSE](LICENSE).
+
+**Third-party code in this repository:**
+[`heltec/LoRa_PingPong/LoRa_PingPong.ino`](heltec/LoRa_PingPong/LoRa_PingPong.ino)
+is a modified copy of the `LoRa_rx_tx` example from
+[Heltec_ESP32_LoRa_v3](https://github.com/ropg/Heltec_ESP32_LoRa_v3),
+© 2024 Rop Gonggrijp, MIT License. Its original copyright notice and licence
+text are in [`heltec/LoRa_PingPong/LICENSE`](heltec/LoRa_PingPong/LICENSE).
+The changes are listed in the sketch header and in
+[`heltec/README.md`](heltec/README.md).
+
+**Not included, installed separately, each under its own licence:** the
+Arduino libraries Heltec_ESP32_LoRa_v3, RadioLib, HotButton and the ThingPulse
+SSD1306 OLED driver (all MIT), and the arduino-esp32 board package
+(LGPL-2.1). On the CardputerZero the app uses only Python modules and fonts
+from the stock image (DejaVu fonts). Nothing from them is copied into this
+repository.
