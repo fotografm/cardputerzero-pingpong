@@ -10,7 +10,9 @@
  *   is in the file LICENSE in this folder and must be kept with this file.
  *
  * Changes made in this copy (2026, cardputerzero-pingpong project). The
- * program code itself is unchanged; only these lines differ:
+ * program code is unchanged except one added line in setup()
+ * (radio.setCurrentLimit(140.0), so 22 dBm is really reached); otherwise
+ * only these lines differ:
  *   PAUSE             300   -> 60       seconds between packets
  *   FREQUENCY         866.3 -> 869.525  MHz
  *   BANDWIDTH         250.0 -> 62.5     kHz
@@ -89,6 +91,9 @@ void setup() {
   RADIOLIB_OR_HALT(radio.setSpreadingFactor(SPREADING_FACTOR));
   both.printf("TX power: %i dBm\n", TRANSMIT_POWER);
   RADIOLIB_OR_HALT(radio.setOutputPower(TRANSMIT_POWER));
+  // RadioLib 6.6 begin() limits PA current to 60 mA (output stops at ~14 dBm);
+  // 140 mA allows the full 22 dBm.
+  RADIOLIB_OR_HALT(radio.setCurrentLimit(140.0));
   // Start receiving
   RADIOLIB_OR_HALT(radio.startReceive(RADIOLIB_SX126X_RX_TIMEOUT_INF));
 }
